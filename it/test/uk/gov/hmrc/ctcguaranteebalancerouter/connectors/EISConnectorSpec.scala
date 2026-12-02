@@ -243,7 +243,7 @@ class EISConnectorSpec
     }
 
     "return an AccessCodeResponse when post is successful on retry if there is an initial failure" in {
-      val grn = GuaranteeReferenceNumber("X1Y2")
+      val grn                                                                              = GuaranteeReferenceNumber("X1Y2")
       def stub(currentState: String, targetState: String, codeToReturn: Int, body: String) =
         server.stubFor(
           post(
@@ -371,7 +371,7 @@ class EISConnectorSpec
   "handle exceptions by returning an HttpResponse with status code 500" in {
     val httpClientV2 = mock[HttpClientV2]
 
-    val hc = HeaderCarrier()
+    val hc        = HeaderCarrier()
     val connector = new EISConnectorImpl("Failure Test", connectorConfig, TestHelpers.headerCarrierConfig, httpClientV2, NoRetries, new TestMetrics, clock) {
       override protected val logger: Logger = loggerMock
 
